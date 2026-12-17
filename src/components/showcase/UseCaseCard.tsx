@@ -28,7 +28,7 @@ export default function UseCaseCard({
   children: ReactNode;
 }) {
   return (
-    <article id={usecase.id} className="scroll-mt-24 border-t border-line py-12 md:py-16">
+    <article id={usecase.id} className="scroll-mt-24 border-t border-line py-8 md:py-10">
       <div className="mx-auto max-w-[880px]">
         <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-canada">{usecase.kicker}</p>
         <h2 className="display mt-4 text-[clamp(28px,4vw,46px)] leading-[1.08]">{usecase.question}</h2>

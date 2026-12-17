@@ -203,7 +203,7 @@ export function ShareCard({ def, lang, id }: { def: ChartDef; lang: Lang; id?: s
         color: "#0a0f1e",
         display: "flex",
         flexDirection: "column",
-        padding: "5.9cqw",
+        padding: "5.9%",
         position: "relative",
         overflow: "hidden",
       }}

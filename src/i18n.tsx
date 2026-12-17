@@ -29,8 +29,8 @@ const en = {
   },
   hero: {
     kicker: "Open Nshipyard",
-    title: "Cleaned public datasets, built for humans to explore and agents to query.",
-    sub: "We turn messy public data into open infrastructure: explorer interfaces for humans, documented APIs and MCP tools for AI agents. Starting with Canada's civic data, already answering questions about the whole planet.",
+    title: "Public data you can explore.",
+    sub: "Search Canadian and global datasets, try interactive tools and trace each finding back to its source.",
     cta1: "Explore the projects",
     cta2: "See the showcase",
   },
@@ -458,6 +458,16 @@ const en = {
     visit: "Visit live app",
     source: "Source code",
     items: [
+      {
+        repo: "",
+        name: "Lean Canadian Law",
+        tag: "Canada",
+        desc: "Explore Canadian statutes and test rules translated into code checked by Lean.",
+        user: "For readers and contributors",
+        url: "https://law.nshipyard.com/",
+        cta: "visit" as const,
+        status: "live" as const,
+      },
       {
         repo: "my-street",
         name: "My Street",
@@ -1789,8 +1799,8 @@ const fr: Dict = {
   },
   hero: {
     kicker: "Open Nshipyard",
-    title: "Données publiques nettoyées, conçues pour être explorées par les humains et interrogées par les agents.",
-    sub: "Nous transformons les données publiques désordonnées en infrastructure ouverte : des interfaces d'exploration pour les humains, des API documentées et des outils MCP pour les agents IA. En commençant par les données civiques du Canada, et en répondant déjà à des questions sur la planète entière.",
+    title: "Les données publiques à portée de main.",
+    sub: "Explorez les données du Canada et d’ailleurs, comparez les résultats et consultez les sources de chaque projet.",
     cta1: "Explorer les projets",
     cta2: "Voir la vitrine",
   },
@@ -2218,6 +2228,16 @@ const fr: Dict = {
     visit: "Ouvrir l'appli",
     source: "Code source",
     items: [
+      {
+        repo: "",
+        name: "Lean Canadian Law",
+        tag: "Canada",
+        desc: "Parcourez les lois canadiennes et testez les règles vérifiées par Lean.",
+        user: "Pour les lecteurs et les bénévoles",
+        url: "https://law.nshipyard.com/",
+        cta: "visit" as const,
+        status: "live" as const,
+      },
       {
         repo: "my-street",
         name: "My Street",

@@ -1,0 +1,121 @@
+.civic-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 77% 52%, #1c425e, transparent 50%), #080f1e;
+  color: white;
+  display: grid;
+  align-items: center;
+  min-height: clamp(580px, 49vw, 820px);
+}
+.civic-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent 20%, #0004 40%, black 64%);
+}
+.civic-drawing {
+  height: 100%;
+  width: auto;
+  position: absolute;
+  left: 74%;
+  top: 50%;
+  transform: translate(-59%, -50%);
+}
+.civic-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(#98c6de44 0.8px, transparent 1px);
+  background-size: 25px 25px;
+  mask-image: linear-gradient(120deg, transparent 22%, black);
+}
+.civic-copy {
+  width: min(90%, 1392px);
+  margin: auto;
+  padding: 64px 0;
+  position: relative;
+}
+.civic-copy h1 {
+  font-size: clamp(62px, 7.1vw, 115px);
+  line-height: 0.97;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.civic-copy em {
+  color: #ff5969;
+}
+.civic-glow,
+.civic-beacon {
+  filter: drop-shadow(0 0 6px #ff203f);
+}
+@keyframes ride {
+  to {
+    stroke-dashoffset: -1114;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--offset));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .civic-train {
+    animation: ride 8s linear infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .civic-hero {
+      view-timeline-name: --city-scroll;
+    }
+    .civic-far {
+      --offset: 195px;
+    }
+    .civic-city {
+      --offset: 100px;
+    }
+    .civic-front {
+      --offset: 28px;
+    }
+    .civic-city,
+    .civic-far,
+    .civic-front {
+      animation: drift linear both;
+      animation-timeline: --city-scroll;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@media (max-width: 900px) {
+  .civic-hero {
+    display: block;
+  }
+  .civic-copy {
+    padding: 48px 0 min(78vw, 460px);
+    text-align: center;
+  }
+  .civic-copy h1 {
+    font-size: clamp(44px, 14vw, 78px);
+  }
+  .civic-scene {
+    mask-image: linear-gradient(transparent, black 13%);
+    inset: auto 0 0;
+    height: min(78vw, 460px);
+  }
+  .civic-drawing {
+    left: 50%;
+    height: 103%;
+  }
+}
+.civic-copy h1:lang(fr) {
+  font-size: clamp(48px, 5.9vw, 96px);
+}
+@media (max-width: 900px) {
+  .civic-copy h1:lang(fr) {
+    font-size: clamp(38px, 11vw, 72px);
+  }
+}
