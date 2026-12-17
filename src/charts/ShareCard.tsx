@@ -2,6 +2,7 @@
 // The card is designed at 1080 x 1440 and scales via container query units,
 // so it renders identically at any display width and exports pixel-perfect.
 
+import Image from "next/image";
 import type { ChartDef } from "./chart-data";
 import {
   HBars,
@@ -82,6 +83,7 @@ export function OpenNshipyardMark({
 
 export function ChartFigure({ def, lang }: { def: ChartDef; lang: Lang }) {
   const c = def.chart;
+  if (c.kind === "artwork") return null;
   if (c.kind === "hbars") return <HBars rows={c.rows} unit={lang === "fr" ? c.unitFr : c.unit} lang={lang} maxChars={c.maxLabelChars} />;
   if (c.kind === "scatter")
     return (
@@ -184,6 +186,20 @@ export function ChartFigure({ def, lang }: { def: ChartDef; lang: Lang }) {
 
 export function ShareCard({ def, lang, id }: { def: ChartDef; lang: Lang; id?: string }) {
   const t = lang === "fr" ? def.fr : def;
+  if (def.chart.kind === "artwork") {
+    return (
+      <article id={id} data-card={def.slug} data-lang={lang}>
+        <Image
+          src={`/charts/${def.slug}${lang === "fr" ? "-fr" : ""}.png`}
+          alt={`${t.headline}. ${t.deck} ${t.note} ${t.source}`}
+          width={1080}
+          height={1440}
+          unoptimized
+          style={{ display: "block", width: "100%", height: "auto" }}
+        />
+      </article>
+    );
+  }
   let host = "canada.nshipyard.com";
   try {
     if (def.projectUrl) host = new URL(def.projectUrl).host;

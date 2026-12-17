@@ -61,6 +61,7 @@ export interface ChartDef {
   projectUrl: string;
   fr: ChartFr;
   chart:
+    | { kind: "artwork" }
     | { kind: "hbars"; rows: BarDatum[]; unit: string; unitFr: string; maxLabelChars?: number }
     | {
         kind: "scatter";
@@ -1503,35 +1504,22 @@ export const CHARTS: ChartDef[] = [
   {
       slug: "erwaits-admitted",
       kicker: "Admitted length of stay in the ER, Aug 2026 · Ontario Health",
-      headline: "Admitted patients wait 45.1 hours for a bed at Haliburton Highlands. The provincial average is 18.5.",
-      deck: "Haliburton Highlands averages 45.1 hours in the ER before a hospital bed, the longest admitted stay of 159 ERs. Small hospitals with few inpatient beds park admitted patients in the ER longest. Movers, Feb to Aug 2026: Ottawa Hospital General Site got slower by 1.9 hours; Health Sciences North-Laurentian in Sudbury got faster by 0.6 hours.",
-      note: "Monthly averages only. Movers use the post-Dec-2025-refresh window so both months share the same site list.",
-      source: "Ontario Health, Time Spent in Emergency Departments, monthly site tables, Aug 2026.",
-      shareText:
-        "Admitted ER patients wait 45.1 hours for a bed at Haliburton Highlands, Ontario's longest. The provincial average is 18.5 hours.",
+      headline: "45.1 hours in the ER at Haliburton Highlands",
+      deck: "Admitted patients spent 26.6 hours longer in the ER than the Ontario average of 18.5 hours. The next longest stays were Welland (39.6 hours), Greater Niagara (33.3), Brampton Civic (32.4) and West Lincoln (32.2).",
+      note: "Five highest averages among 150 reporting sites.",
+      source: "Ontario Health, Time Spent in Emergency Departments, August 2026.",
+      shareText: "In August 2026, admitted patients at Haliburton Highlands spent an average of 45.1 hours in the ER, 26.6 hours longer than the Ontario average of 18.5 hours.",
       projectName: "ER Waits, Ranked",
       projectUrl: "https://erwaits.canada.nshipyard.com",
       fr: {
-        headline: "Les patients admis attendent 45,1 heures un lit à Haliburton Highlands. La moyenne provinciale est de 18,5.",
-        deck: "Haliburton Highlands affiche 45,1 heures en moyenne aux urgences avant un lit d'hôpital, le plus long séjour avec admission des 159 urgences. Les petits hôpitaux à peu de lits d'hospitalisation gardent le plus longtemps les patients admis aux urgences. Évolutions, de fév. à août 2026 : l'Hôpital d'Ottawa (site Général) a ralenti de 1,9 heure; Sciences de la santé du Nord-Laurentienne à Sudbury a accéléré de 0,6 heure.",
-        kicker: "Durée de séjour aux urgences avec admission, août 2026 · Santé Ontario",
-        note: "Moyennes mensuelles seulement. Les évolutions utilisent la fenêtre post-refonte de déc. 2025 pour une même liste d'établissements.",
-        source: "Santé Ontario, Temps passé aux urgences, tableaux mensuels par établissement, août 2026.",
-        shareText:
-          "Les patients admis aux urgences attendent 45,1 heures un lit à Haliburton Highlands, le plus long de l'Ontario. La moyenne provinciale est de 18,5 heures.",
+        headline: "45,1 h aux urgences à Haliburton Highlands",
+        deck: "Les patients admis y ont passé 26,6 h de plus que la moyenne provinciale de 18,5 h. Suivent Welland (39,6 h), Greater Niagara (33,3 h), Brampton Civic (32,4 h) et West Lincoln (32,2 h).",
+        kicker: "Durée du séjour aux urgences avec admission, août 2026 · Santé Ontario",
+        note: "Les cinq moyennes les plus élevées parmi 150 établissements déclarants.",
+        source: "Santé Ontario, Temps passé aux urgences, août 2026.",
+        shareText: "En août 2026, les patients admis à Haliburton Highlands ont passé en moyenne 45,1 h aux urgences, soit 26,6 h de plus que la moyenne provinciale de 18,5 h.",
       },
-      chart: {
-        kind: "stat",
-        bigValue: "45.1 hours",
-        bigValueFr: "45,1 heures",
-        bigLabel: "average ER stay before a hospital bed at Haliburton Highlands (Aug 2026)",
-        bigLabelFr: "séjour moyen aux urgences avant un lit à Haliburton Highlands (août 2026)",
-        stats: [
-          { value: "18.5 hours", valueFr: "18,5 heures", label: "provincial average admitted stay", labelFr: "séjour moyen provincial avec admission" },
-          { value: "159", label: "hospital ERs ranked every month", labelFr: "urgences hospitalières classées chaque mois" },
-          { value: "+1.9 hours", valueFr: "+1,9 heure", label: "how much slower Ottawa General got, Feb to Aug 2026", labelFr: "ralentissement de l'Hôpital d'Ottawa (Général), de fév. à août 2026" },
-        ],
-      },
+      chart: { kind: "artwork" },
     },
   {
     "slug": "fraud-investment-share",
