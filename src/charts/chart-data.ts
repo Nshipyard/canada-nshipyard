@@ -625,23 +625,25 @@ export const CHARTS: ChartDef[] = [
   },
   {
     slug: "ai-roi-zero",
-    kicker: "Federal AI register · cost and outcome data",
-    headline: "Zero of 412 registered federal AI systems have public cost or outcome data.",
-    deck: "The register lists 412 systems across 43 organizations, with 160 in production. The outcome table that would join costs and results to each system is intentionally empty: no per-system cost data and no outcome metrics exist in any public source.",
-    note: "A stated structural finding of the project: the register publishes no cost, go-live, or outcome fields to join against.",
-    source: "Government of Canada AI Register (MVP), open.canada.ca, dataset date Apr 28, 2026.",
-    shareText: "Canada's federal AI register lists 412 systems. Zero of them have public cost or outcome data, so ROI cannot be computed.",
+    headline: "412 federal AI systems, no cost or outcome data",
+    kicker: "CANADA  /  28 APR 2026",
+    deck: "Canada’s AI register lists 43 organizations, but it leaves out the figures needed to calculate returns. What the register reports. Registered systems 412, In production 160, With costs disclosed 0, With measured outcomes disclosed 0.",
+    note: "What did taxpayers get for their money? The register alone can’t tell us how much each system cost or what benefits it delivered.",
+    source: "Government of Canada · AI Register",
+    shareText: "412 federal AI systems, no cost or outcome data. Canada’s AI register lists 43 organizations, but it leaves out the figures needed to calculate returns.",
     projectName: "AI ROI Ledger",
     projectUrl: "",
     fr: {
-      kicker: "Registre fédéral de l'IA · données de coûts et de résultats",
-      headline: "Zéro des 412 systèmes d'IA fédéraux enregistrés ont des données publiques de coûts ou de résultats.",
-      deck: "Le registre compte 412 systèmes dans 43 organisations, dont 160 en production. La table qui relierait coûts et résultats à chaque système est intentionnellement vide : aucune donnée de coût par système ni aucune mesure de résultats n'existe dans une source publique.",
-      note: "Constat structurel du projet : le registre ne publie aucun champ de coût, de mise en service ou de résultat à croiser.",
-      source: "Registre de l'IA du gouvernement du Canada (version minimale), ouvert.canada.ca, données du 28 avr. 2026.",
-      shareText: "Le registre fédéral de l'IA du Canada compte 412 systèmes. Zéro ont des données publiques de coûts ou de résultats : le rendement est incalculable.",
+      headline: "412 systèmes d’IA fédéraux, aucun coût ni résultat publié",
+      kicker: "CANADA  /  28 AVR. 2026",
+      deck: "Le registre fédéral recense 43 organismes, mais les données manquent pour calculer le rendement. Données du registre. Systèmes inscrits 412, En production 160, Avec coûts publiés 0, Avec résultats mesurés publiés 0.",
+      note: "Quel rendement pour les fonds publics ? Le registre seul ne permet pas de connaître le coût ni les bénéfices de chaque système.",
+      source: "Gouvernement du Canada · Registre de l’IA",
+      shareText: "412 systèmes d’IA fédéraux, aucun coût ni résultat publié. Le registre fédéral recense 43 organismes, mais les données manquent pour calculer le rendement."
     },
-    chart: {"kind": "stat", "bigValue": "0 of 412", "bigValueFr": "0 sur 412", "bigLabel": "registered federal AI systems have any public cost or outcome data", "bigLabelFr": "systèmes d'IA fédéraux enregistrés ont des données publiques de coûts ou de résultats", "stats": [{"value": "0", "label": "systems with cost data", "labelFr": "systèmes avec données de coûts"}, {"value": "160", "label": "in production, outcomes unmeasured", "labelFr": "en production, résultats non mesurés"}, {"value": "43", "label": "organizations on the register", "labelFr": "organisations au registre"}]},
+    chart: {
+      kind: "artwork"
+    }
   },
   {
     slug: "dc-sixplex",
@@ -1065,23 +1067,25 @@ export const CHARTS: ChartDef[] = [
   },
   {
     slug: "taxi-rideshare",
-    kicker: "Active licences · Toronto, Oct 2026",
-    headline: "Toronto still licences 960 taxis for every rideshare company: 4,819 taxi licences against 5 company licences.",
-    deck: "The ratio is apples to oranges by design: taxis are licensed per driver and owner, rideshare per company, so the five company licences cover Uber Canada and every other operator's entire fleet. Taxi owner licences alone number 4,793; brokers and operators add 26.",
-    note: "Active = no cancel date on the record. Tow-truck licensing moved to the province in 2024, zeroing 4,848 records.",
-    source: "City of Toronto, Municipal Licensing and Standards, business licences, retrieved Oct 8, 2026.",
-    shareText: "4,819 taxi licences vs 5 rideshare company licences in Toronto, a 960-to-1 ratio that counts drivers on one side and companies on the other.",
+    headline: "4,819 taxi licences and 5 rideshare companies",
+    kicker: "TORONTO  /  OCT 2026",
+    deck: "That’s about 964 taxi licences per rideshare company licence. The two totals count different things. Active licences by type. Taxi owners 4,793, Taxi brokers and operators 26, Rideshare companies 5.",
+    note: "One company can cover many drivers. The five licences count companies. They tell us nothing about how many rideshare drivers are on the road.",
+    source: "City of Toronto · Business licences, 8 October 2026",
+    shareText: "In October 2026, Toronto had 4,819 taxi licences for owners, brokers and operators and five rideshare company licences. That ratio of about 964 to one tells us little about driver numbers.",
     projectName: "Licence NAICS",
     projectUrl: "https://licences.canada.nshipyard.com",
     fr: {
-      kicker: "Permis actifs · Toronto, oct. 2026",
-      headline: "Toronto délivre encore 960 permis de taxi pour chaque entreprise de covoiturage : 4 819 permis de taxi contre 5 permis d'entreprise.",
-      deck: "Le ratio compare des pommes et des oranges par construction : les taxis sont permis par chauffeur et propriétaire, le covoiturage par entreprise, donc les cinq permis d'entreprise couvrent Uber Canada et la flotte entière de chaque autre exploitant. Les permis de propriétaires de taxi à eux seuls sont 4 793; courtiers et exploitants ajoutent 26.",
-      note: "Actif = sans date d'annulation au dossier. La délivrance des permis de remorquage est passée à la province en 2024, annulant 4 848 dossiers.",
-      source: "Ville de Toronto, Permis et licences d'entreprise (Licences et normes municipales), récupérés le 8 oct. 2026.",
-      shareText: "4 819 permis de taxi contre 5 permis d'entreprises de covoiturage à Toronto, un ratio de 960 contre 1 qui compte les chauffeurs d'un côté et les entreprises de l'autre.",
+      headline: "4 819 permis de taxi et 5 entreprises de transport",
+      kicker: "TORONTO  /  OCT. 2026",
+      deck: "Toronto compte près de 964 permis de taxi par permis d’entreprise de transport privé. Que mesure ce ratio ? Permis actifs par catégorie. Propriétaires de taxi 4 793, Courtiers et exploitants de taxi 26, Entreprises de transport privé 5.",
+      note: "Une entreprise peut regrouper plusieurs chauffeurs. Les cinq permis comptent les entreprises. Ils ne disent pas combien de chauffeurs circulent à Toronto.",
+      source: "Ville de Toronto · Permis commerciaux, 8 octobre 2026",
+      shareText: "En octobre 2026, Toronto comptait 4 819 permis de taxi pour les propriétaires, courtiers et exploitants et cinq permis d’entreprise de transport privé. Ce ratio ne mesure pas le nombre de chauffeurs."
     },
-    chart: {"bigLabel": "taxi licences for every rideshare company licence in Toronto", "bigLabelFr": "permis de taxi pour chaque permis d'entreprise de covoiturage à Toronto", "bigValue": "960 to 1", "bigValueFr": "960 contre 1", "kind": "stat", "stats": [{"label": "Active taxi licences (per driver/owner)", "labelFr": "Permis de taxi actifs (par chauffeur/propriétaire)", "value": "4,819", "valueFr": "4 819"}, {"label": "Rideshare company licences (per company: Uber Canada et al.)", "labelFr": "Permis d'entreprises de covoiturage (par entreprise)", "value": "5", "valueFr": "5"}, {"label": "Comparability: taxi counts drivers, rideshare counts companies", "labelFr": "Comparabilité : le taxi compte les chauffeurs, le covoiturage les entreprises", "value": "n/a", "valueFr": "s. o."}]},
+    chart: {
+      kind: "artwork"
+    }
   },
   {
     slug: "consultants",
@@ -1281,38 +1285,27 @@ export const CHARTS: ChartDef[] = [
       },
     },
   {
-      slug: "shortages-chronic",
-      kicker: "Shortage duration · Health Product Shortages Canada",
-      headline: "A resolved drug shortage lasts 58 days at the median. The 1,742 still open have already lasted 647 days.",
-      deck: "Most reports resolve: the median resolved shortage ran 58 days. But the 1,742 shortages still open on Dec 1, 2025 had already run a median of 647 days. Chronicity lives in the open tail, not the average.",
-      note: "Durations computed over 20,347 resolved reports with computable dates; 25 impossible rows (end before start) quarantined.",
-      source: "Health Product Shortages Canada bulk extract, archived 2025-12-20.",
-      shareText:
-        "The median resolved drug shortage in Canada lasted 58 days. The 1,742 still open had already run 647 days.",
-      projectName: "Drug Shortages, Ranked",
-      projectUrl: "https://shortages.canada.nshipyard.com",
-      fr: {
-        headline: "Une pénurie de médicaments résolue dure 58 jours en médiane. Les 1 742 encore ouvertes durent déjà 647 jours.",
-        deck: "La plupart des rapports se résolvent : la pénurie résolue médiane a duré 58 jours. Mais les 1 742 pénuries encore ouvertes au 1er déc. 2025 duraient déjà 647 jours en médiane. La chronicité vit dans la queue des dossiers ouverts, pas dans la moyenne.",
-        kicker: "Durée des pénuries · Pénuries de médicaments au Canada",
-        note: "Durées calculées sur 20 347 rapports résolus à dates calculables; 25 lignes impossibles (fin avant début) mises en quarantaine.",
-        source: "Extrait brut de Pénuries de médicaments au Canada, archivé le 2025-12-20.",
-        shareText:
-          "La pénurie de médicaments résolue médiane au Canada a duré 58 jours. Les 1 742 encore ouvertes duraient déjà 647 jours.",
-      },
-      chart: {
-        kind: "stat",
-        bigValue: "647 days",
-        bigValueFr: "647 jours",
-        bigLabel: "median age of the 1,742 shortages still open on Dec 1, 2025",
-        bigLabelFr: "ancienneté médiane des 1 742 pénuries encore ouvertes au 1er déc. 2025",
-        stats: [
-          { value: "58 days", valueFr: "58 jours", label: "median duration of a resolved shortage", labelFr: "durée médiane d'une pénurie résolue" },
-          { value: "24,377", valueFr: "24 377", label: "shortage reports in the registry", labelFr: "rapports de pénurie au registre" },
-          { value: "59", label: "Tier 3 critical shortages", labelFr: "pénuries critiques de niveau 3" },
-        ],
-      },
+    slug: "shortages-chronic",
+    headline: "Half of open drug shortages had lasted at least 647 days",
+    kicker: "CANADA  /  1 DEC 2025",
+    deck: "Canada had 1,742 ongoing shortages. By comparison, the median resolved shortage lasted 58 days. Median duration in days. Resolved shortages 58, Still open on December 1 647.",
+    note: "The clock was still running. For 20,347 resolved reports we know the full duration. For open reports we can only count days so far.",
+    source: "Health Product Shortages Canada · December 2025 archive",
+    shareText: "Resolved drug shortages in Canada lasted a median of 58 days. The 1,742 still open on December 1, 2025 had already lasted a median of 647 days.",
+    projectName: "Drug Shortages, Ranked",
+    projectUrl: "https://shortages.canada.nshipyard.com",
+    fr: {
+      headline: "La moitié des pénuries duraient depuis au moins 647 jours",
+      kicker: "CANADA  /  1 DÉC. 2025",
+      deck: "Au Canada, 1 742 pénuries de médicaments étaient toujours en cours le 1er décembre 2025. Durée médiane en jours. Pénuries résolues 58, En cours le 1er décembre 647.",
+      note: "Les pénuries en cours pouvaient encore durer. La durée totale est connue pour 20 347 cas résolus. Pour les autres, seuls les jours écoulés sont comptés.",
+      source: "Pénuries de produits de santé Canada · Archives de décembre 2025",
+      shareText: "Au Canada, la durée médiane des pénuries résolues était de 58 jours. Les 1 742 pénuries en cours le 1er décembre 2025 duraient déjà depuis 647 jours en médiane."
     },
+    chart: {
+      kind: "artwork"
+    }
+  },
   {
       slug: "crosswalk-match-rate",
       kicker: "Facility matching, 2024 · ECCC registries",
@@ -1432,38 +1425,27 @@ export const CHARTS: ChartDef[] = [
       },
     },
   {
-      slug: "vacancies-national",
-      kicker: "National vacancies · StatCan JVWS, 2015-2026",
-      headline: "Canada's unfilled jobs peaked at 855,965 in late 2022, then fell by a third to 548,400.",
-      deck: "National vacancies hit 855,965 in 2022Q4 with 39.5% open 90+ days, matching StatCan's published figure. In 2020Q1 the long-term share spiked in every category as hiring froze; StatCan suspended the survey for two quarters. By 2026Q2 the market cooled to 548,400 vacancies with 25.9% open 90+ days.",
-      note: "Quarterly, unadjusted. 2020Q2 and Q3 absent: StatCan suspended collection.",
-      source: "Statistics Canada table 14-10-0443 (Job Vacancy and Wage Survey).",
-      shareText:
-        "Canadian job vacancies peaked at 855,965 in late 2022 with 39.5% open 90+ days. By mid-2026: 548,400 vacancies, 25.9% long-term.",
-      projectName: "Vacancy Duration vs Offered Wage",
-      projectUrl: "https://vacancies.canada.nshipyard.com",
-      fr: {
-        headline: "Les emplois non comblés au Canada ont culminé à 855 965 fin 2022, puis ont chuté d'un tiers à 548 400.",
-        deck: "Les postes vacants nationaux ont atteint 855 965 au T4 2022 avec 39,5 % ouverts depuis 90 jours ou plus, ce qui correspond au chiffre publié par StatCan. Au T1 2020, la part de longue durée a bondi dans chaque catégorie pendant le gel des embauches; StatCan a suspendu l'enquête pendant deux trimestres. Au T2 2026, le marché s'était refroidi à 548 400 postes vacants avec 25,9 % ouverts depuis 90 jours ou plus.",
-        kicker: "Postes vacants nationaux · EPVS de StatCan, 2015-2026",
-        note: "Trimestriel, non désaisonnalisé. T2 et T3 2020 absents : StatCan a suspendu la collecte.",
-        source: "Tableau 14-10-0443 de Statistique Canada (Enquête sur les postes vacants et les salaires).",
-        shareText:
-          "Les postes vacants au Canada ont culminé à 855 965 fin 2022 avec 39,5 % ouverts depuis 90 jours ou plus. Mi-2026 : 548 400 postes vacants, 25,9 % de longue durée.",
-      },
-      chart: {
-        kind: "stat",
-        bigValue: "855,965",
-        bigValueFr: "855 965",
-        bigLabel: "vacancies at the 2022Q4 peak, 39.5% open 90+ days",
-        bigLabelFr: "postes vacants au sommet du T4 2022, 39,5 % ouverts depuis 90 jours ou plus",
-        stats: [
-          { value: "548,400", valueFr: "548 400", label: "vacancies in 2026Q2", labelFr: "postes vacants au T2 2026" },
-          { value: "25.9%", valueFr: "25,9 %", label: "open 90+ days in 2026Q2", labelFr: "ouverts depuis 90 jours ou plus au T2 2026" },
-          { value: "63,850", valueFr: "63 850", label: "health vacancies, the longest-waiting group", labelFr: "postes vacants en santé, le groupe qui attend le plus" },
-        ],
-      },
+    slug: "vacancies-national",
+    headline: "Canada had 307,565 fewer job vacancies in mid-2026",
+    kicker: "CANADA  /  2022–2026",
+    deck: "Vacancies fell 35.9% from the last quarter of 2022 to the second quarter of 2026. Long waits fell too. Job vacancies across Canada. Q4 2022 855,965, Q2 2026 548,400.",
+    note: "Fewer jobs stayed open for 90 days or more. The share of long-term vacancies dropped from 39.5% to 25.9%, a decline of 13.6 percentage points.",
+    source: "Statistics Canada · Table 14-10-0443 · Unadjusted quarterly data",
+    shareText: "Canadian job vacancies fell from 855,965 in Q4 2022 to 548,400 in Q2 2026. The share open for at least 90 days fell from 39.5% to 25.9%.",
+    projectName: "Vacancy Duration vs Offered Wage",
+    projectUrl: "https://vacancies.canada.nshipyard.com",
+    fr: {
+      headline: "Le Canada comptait 307 565 postes vacants de moins",
+      kicker: "CANADA  /  2022–2026",
+      deck: "Le nombre de postes vacants a baissé de 35,9 % entre le dernier trimestre de 2022 et le deuxième de 2026. Postes vacants au Canada. T4 2022 855 965, T2 2026 548 400.",
+      note: "Moins de postes vacants depuis au moins 90 jours Leur part est passée de 39,5 % à 25,9 %, soit une baisse de 13,6 points de pourcentage.",
+      source: "Statistique Canada · Tableau 14-10-0443 · Données trimestrielles brutes",
+      shareText: "Du T4 2022 au T2 2026, le nombre de postes vacants au Canada est passé de 855 965 à 548 400. La part des postes vacants depuis au moins 90 jours a reculé de 39,5 % à 25,9 %."
     },
+    chart: {
+      kind: "artwork"
+    }
+  },
   {
       slug: "erwaits-slowest-fastest",
       kicker: "Hours to first assessment, Aug 2026 · Ontario Health",
@@ -1621,64 +1603,47 @@ export const CHARTS: ChartDef[] = [
     }
   },
   {
-    "slug": "powertrade-cumulative-stat",
-    "kicker": "Cumulative margin, 2010-2025",
-    "headline": "US buyers paid $59.6B more than Canada received for its electricity across six border corridors, 2010-2025",
-    "deck": "The full spread between what US buyers paid and what Canada received, summed over 2010 to 2025. The pipeline reproduces the CER's published 2024 anchors, $125.40 West and $58.87 East per MWh, to the cent.",
-    "note": "Prices in USD. 2026 partial data (through July) is excluded from the annual series.",
-    "source": "Canada Energy Regulator Electricity Trade Summary (2026-09-25); US EIA Form 861 annual 2010-2025; Bank of Canada FXAUSDCAD; FRED DEXCAUS; computed by the project",
-    "shareText": "Canadian electricity exports captured $59.6B in cumulative margin from 2010 to 2025. New England alone: $20.44B.",
-    "projectName": "The Power Trade Margin Board",
-    "projectUrl": "https://powertrade.canada.nshipyard.com",
-    "fr": {
-      "kicker": "Marge cumulative, 2010-2025",
-      "headline": "Les acheteurs américains ont payé 59,6 G$ de plus que ce que le Canada a reçu pour son électricité sur six corridors frontaliers, 2010-2025",
-      "deck": "L'écart total entre ce que les acheteurs américains ont payé et ce que le Canada a reçu, additionné de 2010 à 2025. La chaîne reproduit exactement les repères 2024 publiés par la REC, 125,40 $ pour l'Ouest et 58,87 $ pour l'Est par MWh, au cent près.",
-      "note": "Prix en $US. Les données partielles de 2026 (jusqu'en juillet) sont exclues de la série annuelle.",
-      "source": "Régie de l'énergie du Canada, résumé du commerce de l'électricité (2026-09-25); formulaire 861 annuel de l'EIA des États-Unis 2010-2025; FXAUSDCAD de la Banque du Canada; DEXCAUS de la FRED; calculé par le projet",
-      "shareText": "Les exportations canadiennes d'électricité ont capté 59,6 G$ de marge cumulative de 2010 à 2025. La Nouvelle-Angleterre à elle seule : 20,44 G$."
+    slug: "powertrade-cumulative-stat",
+    headline: "A US$59.6 billion gap in electricity prices",
+    kicker: "CANADA–US  /  2010–2025",
+    deck: "Across six trade routes, we compared Canadian export prices with US retail rates for the same volume. Estimated price gap by route · US dollars. Eastern Canada to New England $20.44B, Other five routes combined ≈ $39.16B.",
+    note: "New England accounted for about a third. In 2025, its retail rate averaged US$155.85 per MWh. Canadian exports to the region averaged US$53.24.",
+    source: "Canada Energy Regulator · US EIA Form 861 · Bank of Canada · FRED",
+    shareText: "From 2010 to 2025, the estimated gap between Canadian electricity export prices and US retail rates totalled US$59.6 billion across six routes.",
+    projectName: "The Power Trade Margin Board",
+    projectUrl: "https://powertrade.canada.nshipyard.com",
+    fr: {
+      headline: "Électricité exportée, un écart de 59,6 milliards $ US",
+      kicker: "CANADA–ÉTATS-UNIS  /  2010–2025",
+      deck: "Pour six corridors, nous avons comparé les prix à l’exportation aux tarifs américains pour le même volume. Écart estimé par corridor en dollars américains. Est du Canada vers la Nouvelle-Angleterre 20,44 G$, Cinq autres corridors réunis ≈ 39,16 G$.",
+      note: "La Nouvelle-Angleterre représente environ un tiers. En 2025, le tarif de détail y était de 155,85 $ US par MWh en moyenne, contre 53,24 $ US à l’exportation.",
+      source: "Régie de l’énergie du Canada · EIA 861 · Banque du Canada · FRED",
+      shareText: "De 2010 à 2025, l’écart estimé entre les prix canadiens à l’exportation et les tarifs de détail américains de l’électricité a atteint 59,6 milliards de dollars américains sur six corridors."
     },
-    "chart": {
-      "kind": "stat",
-      "bigValue": "$59.6B",
-      "bigLabel": "Cumulative margin captured 2010-2025, six corridors",
-      "bigLabelFr": "Marge cumulative captée 2010-2025, six corridors",
-      "stats": [
-        { "value": "$20.44B", "label": "East to ISO-NE cumulative margin, 2010-2025, on 260.1 TWh of exports", "valueFr": "20,44 G$", "labelFr": "Marge cumulative du corridor Est vers ISO-NE, 2010-2025, sur 260,1 TWh d'exportations" },
-        { "value": "$102.60/MWh", "label": "2025 New England margin: Canada exported at $53.24 while New England retail averaged $155.85", "valueFr": "102,60 $/MWh", "labelFr": "Marge 2025 pour la Nouvelle-Angleterre : le Canada a exporté à 53,24 $ pendant que le détail atteignait en moyenne 155,85 $" },
-        { "value": "2018", "label": "Inversion crossover year: western export prices moved above eastern prices and stayed there, peaking at +$51.54 in 2023", "valueFr": "2018", "labelFr": "Année de bascule de l'inversion : les prix d'exportation de l'Ouest ont dépassé ceux de l'Est et y sont restés, avec un pic de +51,54 $ en 2023" },
-        { "value": "$125.40 vs $58.87", "label": "CER 2024 anchor check: pipeline reproduces published West/East prices to the cent", "valueFr": "125,40 $ contre 58,87 $", "labelFr": "Validation par les repères 2024 de la REC : la chaîne reproduit les prix Ouest/Est publiés au cent près" }
-      ]
+    chart: {
+      kind: "artwork"
     }
   },
   {
-    "slug": "emissions-anchors",
-    "kicker": "Identity resolution across two registries",
-    "headline": "458 of 513 Ontario facilities matched across both emissions registries; the largest gap between the two registries\u2019 2024 totals is 3,392 tonnes",
-    "deck": "MECP is Ontario's Ministry of the Environment, Conservation and Parks program; GHGRP is the federal Greenhouse Gas Reporting Program. The two name the same plants differently with no shared key. 458 of 513 canonical facilities anchor on exact normalized name plus same city (89.3%).",
-    "note": "The fuzzy tier (difflib at 0.90 or above) produced zero merges by design: strict rules rejected every near-miss rather than guessing. Thunder Bay Operations looks like an outlier because Ontario's total includes biomass CO2 and the federal total excludes it; after that adjustment the two agree within 1 tonne.",
-    "source": "Ontario MECP Greenhouse Gas Emissions Reporting By Facility 2010-2024 (Reg 390/18); ECCC federal GHGRP Emissions by Gas via open.canada.ca; computed by the project",
-    "shareText": "458 of 513 Ontario facilities (89.3%) anchored across both emissions registries. The largest 2024 program-vs-program gap: 3,392 tonnes at Greenstone Mine.",
-    "projectName": "Ontario Facility Emissions Spine",
-    "projectUrl": "https://emissions.canada.nshipyard.com",
-    "fr": {
-      "kicker": "Résolution d'identités entre deux registres",
-      "headline": "458 installations sur 513 appariées, validées à 3 392 tonnes près",
-      "deck": "Le MECP est le programme du ministère de l'Environnement, de la Protection de la nature et des Parcs de l'Ontario; le PDGES est le Programme de déclaration des gaz à effet de serre fédéral. Les deux nomment les mêmes usines différemment sans clé commune. 458 des 513 installations canoniques s'apparient directement sur le nom normalisé exact plus la même ville (89,3 %).",
-      "note": "Le niveau flou (difflib à 0,90 ou plus) n'a produit aucun appariement, par conception : les règles strictes ont rejeté chaque quasi-appariement plutôt que de deviner. Thunder Bay Operations semble une exception parce que le total ontarien inclut le CO2 de biomasse et le total fédéral l'exclut; après cet ajustement, les deux concordent à 1 tonne près.",
-      "source": "Déclaration des émissions de gaz à effet de serre par installation du MECP de l'Ontario 2010-2024 (Règl. 390/18); émissions par gaz du PDGES fédéral d'ECCC via open.canada.ca; calculé par le projet",
-      "shareText": "458 des 513 installations ontariennes (89,3 %) appariées entre les deux registres d'émissions. Le plus grand écart 2024 entre programmes : 3 392 tonnes à la mine Greenstone."
+    slug: "emissions-anchors",
+    headline: "458 Ontario facilities appear in both emissions registries",
+    kicker: "ONTARIO  /  2010–2024",
+    deck: "We matched 89.3% of 513 facilities by comparing facility names and cities in provincial and federal records. Facilities by registry. Both Ontario and federal registries 458, Ontario only 22, Federal only 33.",
+    note: "How closely did the reported emissions agree? Of the matched sites, 416 reported to both in 2024. Greenstone Mine had the largest gap at 3,392 tonnes.",
+    source: "Ontario MECP · Federal Greenhouse Gas Reporting Program · Biomass adjusted",
+    shareText: "458 Ontario facilities appear in both emissions registries. We matched 89.3% of 513 facilities by comparing facility names and cities in provincial and federal records.",
+    projectName: "Ontario Facility Emissions Spine",
+    projectUrl: "https://emissions.canada.nshipyard.com",
+    fr: {
+      headline: "458 installations figurent dans les deux registres",
+      kicker: "ONTARIO  /  2010–2024",
+      deck: "En Ontario, le nom et la ville ont permis de relier 89,3 % des 513 installations des registres provincial et fédéral. Installations par registre. Registres ontarien et fédéral 458, Ontario seulement 22, Fédéral seulement 33.",
+      note: "Les émissions déclarées concordent-elles ? En 2024, 416 sites ont déclaré leurs émissions aux deux registres. L’écart maximal était de 3 392 t à la mine Greenstone.",
+      source: "Ontario MEPP · Programme fédéral de déclaration des GES · Ajustement pour la biomasse",
+      shareText: "458 installations figurent dans les deux registres. En Ontario, le nom et la ville ont permis de relier 89,3 % des 513 installations des registres provincial et fédéral."
     },
-    "chart": {
-      "kind": "stat",
-      "bigValue": "89.3%",
-      "bigLabel": "of Ontario facilities matched across both emissions registries (458 of 513)",
-      "bigLabelFr": "des installations ontariennes appariées entre les deux registres d\u2019émissions (458 sur 513)",
-      "stats": [
-        { "value": "3,392 t", "label": "Largest 2024 program-vs-program gap after biomass adjustment, Greenstone Mine (+2.2%); largest percentage gap +3.5% at Musselwhite Mine", "valueFr": "3 392 t", "labelFr": "Plus grand écart 2024 entre programmes après l'ajustement biomasse, mine Greenstone (+2,2 %); plus grand écart relatif +3,5 % à la mine Musselwhite" },
-        { "value": "416", "label": "Anchored facilities reporting 2024 totals to both programs; near-zero deltas across all 416 pairs independently validate the anchors", "valueFr": "416", "labelFr": "Installations appariées déclarant des totaux 2024 aux deux programmes; des écarts proches de zéro sur les 416 paires valident indépendamment les appariements" },
-        { "value": "55", "label": "Honestly unmatched facilities (22 Ontario-only, 33 federal-only), nearly all of which stopped reporting before 2024", "valueFr": "55", "labelFr": "Installations honnêtement non appariées (22 Ontario seulement, 33 fédéral seulement), presque toutes ayant cessé de déclarer avant 2024" }
-      ]
+    chart: {
+      kind: "artwork"
     }
   },
   {
@@ -1752,34 +1717,25 @@ export const CHARTS: ChartDef[] = [
     }
   },
   {
-    "slug": "drugprices-median",
-    "kicker": "194 matched molecules · Medicare Part D vs Ontario Drug Benefit",
-    "headline": "The median molecule costs 4.4x more in the US.",
-    "deck": "54 molecules sit under 2x while 61 sit at 8x or more: the gap is structural across the formulary, not a handful of outliers. The 194 molecules cover $125.5B of 2024 Medicare Part D spending, so the gaps describe where most of the money goes.",
-    "note": "Canadian prices use the lowest Ontario Drug Benefit price per unit; the US price is spend-weighted across strengths. US prices are gross of confidential manufacturer rebates, so every ratio is an upper bound.",
-    "source": "CMS Medicare Part D Spending by Drug 2024 (published June 25, 2026); Ontario Drug Benefit e-formulary (retrieved Oct 10, 2026); RxNorm; Bank of Canada 2024 daily average, 1 USD = 1.3698 CAD.",
-    "shareText": "The median of 194 matched molecules costs 4.4x more in the US than in Canada; 61 molecules sit at 8x or more.",
-    "projectName": "The Drug Price Gap",
-    "projectUrl": "https://drugprices.canada.nshipyard.com",
-    "fr": {
-      "headline": "La molécule médiane coûte 4,4 fois plus cher aux États-Unis.",
-      "deck": "54 molécules sont sous 2x et 61 à 8x ou plus : l'écart est structurel dans tout le formulaire, pas une poignée d'exceptions. Les 194 molécules couvrent 125,5 G$ de dépenses Medicare Part D 2024, donc les écarts décrivent là où va l'essentiel de l'argent.",
-      "kicker": "194 molécules appariées · Medicare Part D contre régime public ontarien",
-      "note": "Les prix canadiens utilisent le plus bas prix unitaire du régime public ontarien; le prix américain est pondéré par les dépenses entre les dosages. Les prix américains sont bruts des rabais confidentiels des fabricants, donc chaque ratio est une borne haute.",
-      "source": "CMS, dépenses de Medicare Part D par médicament 2024 (publié le 25 juin 2026); formulaire électronique de l'Ontario Drug Benefit (consulté le 10 oct. 2026); RxNorm; moyenne quotidienne 2024 de la Banque du Canada, 1 USD = 1,3698 CAD.",
-      "shareText": "La médiane des 194 molécules appariées coûte 4,4 fois plus cher aux États-Unis qu'au Canada; 61 molécules sont à 8x ou plus."
+    slug: "drugprices-median",
+    headline: "US drug prices were 4.4 times Ontario’s at the median",
+    kicker: "US–ONTARIO  /  MEDICARE PART D",
+    deck: "We compared US Medicare prices before rebates with Ontario’s lowest listed price for each drug. US price relative to Ontario · 194 molecules. Less than 2× 54, 2× to less than 8× 79, 8× or higher 61.",
+    note: "The widest gap was for rivaroxaban (Xarelto). Its US price was 66.7 times Ontario’s listed price. Confidential US rebates may narrow these gaps.",
+    source: "Medicare Part D, 2024 · Ontario Drug Benefit, Oct 2026 · RxNorm · Bank of Canada",
+    shareText: "US drug prices were 4.4 times Ontario’s at the median. We compared US Medicare prices before rebates with Ontario’s lowest listed price for each drug.",
+    projectName: "The Drug Price Gap",
+    projectUrl: "https://drugprices.canada.nshipyard.com",
+    fr: {
+      headline: "Prix des médicaments aux États-Unis et en Ontario",
+      kicker: "ÉTATS-UNIS–ONTARIO  /  MEDICARE PART D",
+      deck: "Pour 194 molécules, le prix médian relatif avant rabais aux États-Unis était de 4,4 fois le prix ontarien minimal. Rapport des prix pour 194 molécules. Moins de 2 fois 54, De 2 à moins de 8 fois 79, 8 fois ou plus 61.",
+      note: "Le rivaroxaban (Xarelto) présentait le plus grand écart. Son prix américain était 66,7 fois le prix ontarien. Les rabais confidentiels peuvent réduire les écarts.",
+      source: "Medicare Part D, 2024 · Formulaire de l’Ontario, oct. 2026 · RxNorm · Banque du Canada",
+      shareText: "Prix des médicaments aux États-Unis et en Ontario. Pour 194 molécules, le prix médian relatif avant rabais aux États-Unis était de 4,4 fois le prix ontarien minimal."
     },
-    "chart": {
-      "kind": "stat",
-      "bigValue": "4.4x",
-      "bigValueFr": "4,4x",
-      "bigLabel": "Median US-to-Canada price ratio, 194 matched molecules",
-      "bigLabelFr": "Ratio médian de prix États-Unis/Canada, 194 molécules appariées",
-      "stats": [
-        { "value": "66.7x", "valueFr": "66,7x", "label": "Widest gap: rivaroxaban (Xarelto)", "labelFr": "Écart maximal : rivaroxaban (Xarelto)" },
-        { "value": "61", "valueFr": "61", "label": "Molecules at 8x or more", "labelFr": "Molécules à 8x ou plus" },
-        { "value": "$125.5B", "valueFr": "125,5 G$", "label": "2024 Medicare Part D spend covered", "labelFr": "Dépenses Medicare Part D 2024 couvertes" }
-      ]
+    chart: {
+      kind: "artwork"
     }
   },
   {
@@ -1814,34 +1770,25 @@ export const CHARTS: ChartDef[] = [
     }
   },
   {
-    "slug": "vendors-dedup",
-    "kicker": "contract_value is a running cumulative total, republished quarterly",
-    "headline": "Each federal contract is listed every quarter with a running total. Adding all rows gives $1.185T; counting each contract once gives $463.2B.",
-    "deck": "The raw file repeats each contract every quarter with a running cumulative total, so summing rows overcounts by 2.56x. Contract-level dedup on (reporting office, procurement ID), keeping the maximum cumulative value, fixes it across 1,099,940 distinct contracts.",
-    "note": "458 rows quarantined before any aggregate: 155 negative amounts, 137 phone-number-like vendors, 89 out-of-range years, 77 blank vendors.",
-    "source": "Treasury Board Proactive Publication - Contracts (updated Oct 9, 2026).",
-    "shareText": "Each federal contract is listed every quarter with a running total. Adding all rows gives $1.185T; counting each contract once gives $463.2B.",
-    "projectName": "Federal Vendor Ownership",
-    "projectUrl": "https://vendors.canada.nshipyard.com",
-    "fr": {
-      "headline": "Chaque contrat fédéral est listé chaque trimestre avec un total cumulatif. Additionner toutes les lignes donne 1 185 G$; compter chaque contrat une fois donne 463,2 G$.",
-      "deck": "Le fichier brut répète chaque contrat chaque trimestre avec un total cumulatif courant, donc sommer les lignes surcompte de 2,56 fois. La déduplication au niveau du contrat sur (bureau déclarant, numéro d'approvisionnement), en gardant la valeur cumulée maximale, corrige cela sur 1 099 940 contrats distincts.",
-      "kicker": "contract_value est un total cumulatif courant, republié chaque trimestre",
-      "note": "458 lignes mises en quarantaine avant tout agrégat : 155 montants négatifs, 137 fournisseurs ressemblant à des numéros de téléphone, 89 années hors plage, 77 fournisseurs vides.",
-      "source": "Conseil du Trésor, Publication proactive - Contrats (mis à jour le 9 oct. 2026).",
-      "shareText": "Sommer naïvement les lignes de contract_value donne 1 185 G$. La déduplication sur (bureau déclarant, numéro d'approvisionnement) donne 463,2 G$ : un surcompte de 2,56 fois."
+    slug: "vendors-dedup",
+    headline: "Counting federal contracts once cuts the total by 61%",
+    kicker: "CANADA  /  2003–2026",
+    deck: "Quarterly records can repeat a contract’s running total. Adding every row counts some dollars more than once. Federal contract values · billions of dollars. Adding every published row 1,185, Counting each contract once 463.2.",
+    note: "The raw sum is 2.56 times the corrected total. We grouped records by office and procurement ID and kept the highest value for each of 1,099,940 contracts.",
+    source: "Treasury Board of Canada · Proactive publication of contracts · October 2026",
+    shareText: "Adding quarterly records gives $1.185 trillion in federal contracts from 2003 to 2026. Counting each contract once gives $463.2 billion.",
+    projectName: "Federal Vendor Ownership",
+    projectUrl: "https://vendors.canada.nshipyard.com",
+    fr: {
+      headline: "Compter chaque contrat une fois réduit le total de 61 %",
+      kicker: "CANADA  /  2003–2026",
+      deck: "Les relevés trimestriels reprennent des montants cumulés. Les additionner revient à compter certaines sommes plusieurs fois. Contrats fédéraux en milliards de dollars. Somme des lignes publiées 1 185, Chaque contrat compté une fois 463,2.",
+      note: "La somme brute atteint 2,56 fois le total corrigé. Pour chacun des 1 099 940 contrats identifiés par bureau et numéro de marché, nous avons retenu le montant maximal.",
+      source: "Conseil du Trésor du Canada · Publication proactive des marchés · Octobre 2026",
+      shareText: "De 2003 à 2026, les relevés trimestriels totalisent 1 185 milliards de dollars en contrats fédéraux. En comptant chaque contrat une fois, on obtient 463,2 milliards."
     },
-    "chart": {
-      "kind": "stat",
-      "bigValue": "$463.2B",
-      "bigValueFr": "463,2 G$",
-      "bigLabel": "Corrected federal contract total, 2003-2026",
-      "bigLabelFr": "Total corrigé des contrats fédéraux, 2003-2026",
-      "stats": [
-        { "value": "$1.185T", "valueFr": "1 185 G$", "label": "Naive row summation", "labelFr": "Sommation naïve des lignes" },
-        { "value": "2.56x", "valueFr": "2,56x", "label": "Overcount from quarterly republication", "labelFr": "Surcompte dû à la republication trimestrielle" },
-        { "value": "1,099,940", "valueFr": "1 099 940", "label": "Distinct contracts after dedup", "labelFr": "Contrats distincts après déduplication" }
-      ]
+    chart: {
+      kind: "artwork"
     }
   },
   {

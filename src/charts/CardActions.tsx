@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore, useState } from "react";
 import type { Lang } from "@/charts/chart-svgs";
 
-const LABELS: Record<Lang, { download: string; share: string; copy: string; copied: string; explore: string }> = {
-  en: { download: "Download PNG", share: "Share image", copy: "Copy caption", copied: "Copied", explore: "Explore the data" },
-  fr: { download: "Télécharger le PNG", share: "Partager l’image", copy: "Copier la légende", copied: "Copié", explore: "Explorer les données" },
+const LABELS: Record<Lang, { download: string; share: string; image: string; failed: string; copy: string; copied: string; explore: string }> = {
+  en: { download: "Download PNG", share: "Share image", image: "Copy image", failed: "Couldn’t copy image. Try downloading it.", copy: "Copy caption", copied: "Copied", explore: "Explore the data" },
+  fr: { download: "Télécharger le PNG", share: "Partager l’image", image: "Copier l’image", failed: "Échec de la copie. Essayez le téléchargement.", copy: "Copier la légende", copied: "Copié", explore: "Explorer les données" },
 };
 
 function ShareIcon() {
@@ -53,6 +53,21 @@ function ExternalIcon() {
   );
 }
 
+// Browser capabilities are fixed for the page lifetime. Render download on the server.
+const subscribe = () => () => {};
+const unavailable = () => false;
+const supportsCopy = () => typeof navigator.clipboard?.write === "function" &&
+  typeof ClipboardItem !== "undefined" && (ClipboardItem.supports?.("image/png") ?? true);
+function supportsShare() {
+  try {
+    return !!navigator.share && !!navigator.canShare?.({
+      files: [new File([], "probe.png", { type: "image/png" })],
+    });
+  } catch {
+    return false;
+  }
+}
+
 export function CardActions({
   slug,
   lang,
@@ -67,19 +82,14 @@ export function CardActions({
   dark?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
-  const [canShareFile, setCanShareFile] = useState(false);
+  const [shareFailed, setShareFailed] = useState(false);
+  const canShareFile = useSyncExternalStore(subscribe, supportsShare, unavailable) && !shareFailed;
+  const canCopyImage = useSyncExternalStore(subscribe, supportsCopy, unavailable);
+  const [busy, setBusy] = useState(false);
+  const [imageStatus, setImageStatus] = useState<"idle" | "copied" | "failed">("idle");
   const t = LABELS[lang];
   const fileName = `${slug}${lang === "fr" ? "-fr" : ""}.png`;
   const fileUrl = `/charts/${fileName}`;
-
-  useEffect(() => {
-    try {
-      const probe = new File([], "probe.png", { type: "image/png" });
-      setCanShareFile(!!navigator.canShare && navigator.canShare({ files: [probe] }));
-    } catch {
-      setCanShareFile(false);
-    }
-  }, []);
 
   const copy = async () => {
     try {
@@ -90,26 +100,41 @@ export function CardActions({
       setCopied(false);
     }
   };
-  // On phones the share sheet offers "Save Image", which lands in Photos.
-  // A plain download link on iOS always goes to Files instead.
-  const share = async () => {
+  const getImage = async () => {
+    const response = await fetch(fileUrl);
+    if (!response.ok) throw new Error("Chart unavailable");
+    const blob = await response.blob();
+    if (blob.type !== "image/png") throw new Error("Invalid chart format");
+    return blob;
+  };
+
+  const copyImage = async () => {
+    if (busy) return;
+    setBusy(true);
     try {
-      const res = await fetch(fileUrl);
-      const blob = await res.blob();
-      const file = new File([blob], fileName, { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: "Open Nshipyard" });
-        return;
-      }
+      // Keep the write inside the click gesture, including on Safari.
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": getImage() })]);
+      setImageStatus("copied");
     } catch {
-      /* fall through to a regular download */
+      setImageStatus("failed");
+    } finally {
+      setBusy(false);
+      setTimeout(() => setImageStatus("idle"), 2500);
     }
-    const a = document.createElement("a");
-    a.href = fileUrl;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+  };
+
+  const share = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const file = new File([await getImage()], fileName, { type: "image/png" });
+      await navigator.share({ files: [file] });
+    } catch (error) {
+      // Cancellation is final. On failure offer a manual download instead.
+      if (!(error instanceof Error && error.name === "AbortError")) setShareFailed(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const btn: React.CSSProperties = {
@@ -136,7 +161,7 @@ export function CardActions({
   return (
     <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
       {canShareFile ? (
-        <button onClick={share} style={primary} type="button" title={t.share} aria-label={t.share}>
+        <button disabled={busy} onClick={share} style={primary} type="button" title={t.share} aria-label={t.share}>
           <ShareIcon />
         </button>
       ) : (
@@ -144,6 +169,19 @@ export function CardActions({
           <DownloadIcon />
         </a>
       )}
+      {canCopyImage && (
+        <button disabled={busy} onClick={copyImage} style={ghost} type="button" title={t.image} aria-label={t.image}>
+          {imageStatus === "copied" ? <CheckIcon /> : (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m4 19 6-6 3 3 4-5 4 5" />
+            </svg>
+          )}
+        </button>
+      )}
+      <span className="sr-only" role="status">{imageStatus === "copied" ? t.copied : imageStatus === "failed" ? t.failed : ""}</span>
+      {imageStatus === "failed" && canShareFile && <a href={fileUrl} download={fileName} style={ghost} title={t.download} aria-label={t.download}><DownloadIcon /></a>}
       <button onClick={copy} style={ghost} type="button" title={copied ? t.copied : t.copy} aria-label={t.copy}>
         {copied ? <CheckIcon /> : <CopyIcon />}
       </button>
