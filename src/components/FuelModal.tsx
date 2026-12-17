@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useLang } from "@/i18n";
 
-const EMBED_URL = "https://tkfuel.com/embed/nshipyard-bfcf6";
-const PAGE_URL = "https://tkfuel.com/p/nshipyard-bfcf6";
+const EMBED_URL = "https://tkfuel.com/embed/nshipyard";
+const PAGE_URL = "https://tkfuel.com/p/nshipyard";
 
 export default function FuelModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useLang();

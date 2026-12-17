@@ -44,14 +44,14 @@ export function ChartLightbox({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: 20,
+        padding: 12, overflowY:"auto",
         cursor: "zoom-out",
       }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: "min(94vw, calc((100vh - 230px) * 0.75), 620px)",
+          width: "min(94vw, 840px)", margin:"auto", flexShrink:0,
           cursor: "default",
         }}
       >
@@ -70,7 +70,7 @@ export function ChartLightbox({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            marginTop: 16,
+            marginTop: 16, position:"sticky", bottom:0, background:"#111", padding:8, flexWrap:"wrap",
           }}
         >
           <CardActions

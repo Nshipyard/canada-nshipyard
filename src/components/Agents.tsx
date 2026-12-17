@@ -37,7 +37,7 @@ export default function Agents() {
           <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-canada">
             {t.agents.kicker}
           </p>
-          <h2 className="display text-[clamp(34px,4.5vw,56px)]">{t.agents.title}</h2>
+          <h1 className="display text-[clamp(34px,4.5vw,56px)]">{t.agents.title}</h1>
           <p className="mt-5 max-w-[520px] text-[17px] leading-relaxed text-ink/65">
             {t.agents.body}
           </p>

@@ -3,7 +3,8 @@
 import { useLang } from "@/i18n";
 
 export default function ImpactPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const fr = lang === "fr";
   const im = t.impact;
 
   return (
@@ -34,13 +35,78 @@ export default function ImpactPage() {
         </div>
       </section>
 
+      <section
+        id="law"
+        className="mx-auto max-w-[1200px] scroll-mt-20 px-6 pt-16"
+      >
+        <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-canada">
+          Lean Canadian Law
+        </p>
+        <h2 className="display text-4xl md:text-5xl">
+          {fr
+            ? "Comparer les deux versions d’une loi"
+            : "Where do the English and French texts differ?"}
+        </h2>
+        <div className="my-7 grid gap-6 border-y border-line py-7 sm:grid-cols-3">
+          {[
+            [
+              fr ? "269 084" : "269,084",
+              fr
+                ? "articles fédéraux dans la bibliothèque"
+                : "federal sections in the library",
+            ],
+            [
+              "9",
+              fr
+                ? "territoires de compétence compilés"
+                : "jurisdictions compiled",
+            ],
+            [
+              "7",
+              fr
+                ? "comparaisons bilingues à vérifier"
+                : "English–French comparisons flagged for review",
+            ],
+          ].map(([value, label]) => (
+            <div key={value}>
+              <strong className="display block text-5xl text-canada">
+                {value}
+              </strong>
+              {label}
+            </div>
+          ))}
+        </div>
+        <p className="max-w-3xl text-lg leading-relaxed">
+          {fr
+            ? "L’audit fédéral oriente les bénévoles vers des passages précis. Ils peuvent comparer les versions et déterminer si la numérotation, un renvoi ou la mise en page explique l’écart. Chaque signalement demande une vérification humaine."
+            : "The federal audit gives volunteers a short list of passages to inspect. They can compare both versions and check whether numbering, a citation or page layout explains the difference. Each flag needs a human review before anyone can call it an error."}
+        </p>
+        <p className="mt-4 text-sm text-ink/60">
+          {fr
+            ? "Aperçu du 17 décembre 2026 · La couverture du texte dépasse celle des règles vérifiées."
+            : "Snapshot from December 17, 2026 · The library includes sections whose rules still await verification."}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-6 font-medium text-canada">
+          <a href="https://law.nshipyard.com/audit/">
+            {fr ? "Examiner les signalements" : "Inspect the audit"} ↗
+          </a>
+          <a href="https://law.nshipyard.com/">
+            {fr ? "Explorer la bibliothèque" : "Explore Lean Canadian Law"} ↗
+          </a>
+          <a href="/open-source#semantica">
+            {fr ? "Le rôle de Semantica" : "How Semantica helps"} →
+          </a>
+        </div>
+      </section>
       {/* Why this exists */}
       <section className="mx-auto max-w-[1392px] px-6 py-14 md:py-20">
         <div className="mx-auto max-w-[760px] text-center">
           <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-canada">
             {im.whyKicker}
           </p>
-          <h2 className="display text-[clamp(28px,3.6vw,44px)] leading-[1.1]">{im.whyTitle}</h2>
+          <h2 className="display text-[clamp(28px,3.6vw,44px)] leading-[1.1]">
+            {im.whyTitle}
+          </h2>
           <p className="mx-auto mt-5 max-w-[640px] text-[17px] leading-relaxed text-ink/70">
             {im.whyBody}
           </p>
@@ -80,7 +146,9 @@ export default function ImpactPage() {
                   <p className="mt-5 text-[13px] font-semibold uppercase tracking-[0.15em] text-ink/45">
                     {im.problemLabel}
                   </p>
-                  <p className="mt-2 text-[15.5px] leading-relaxed text-ink/75">{s.problem}</p>
+                  <p className="mt-2 text-[15.5px] leading-relaxed text-ink/75">
+                    {s.problem}
+                  </p>
                   <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.15em] text-canada">
                     {im.enablesLabel}
                   </p>
@@ -95,7 +163,9 @@ export default function ImpactPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 text-[14px] italic text-ink/55">{s.fixNote}</p>
+                  <p className="mt-6 text-[14px] italic text-ink/55">
+                    {s.fixNote}
+                  </p>
                 </div>
               </div>
             </article>
@@ -130,8 +200,12 @@ export default function ImpactPage() {
                 key={s.value}
                 className="rounded-[24px] border border-line bg-paper-warm p-5 text-center"
               >
-                <p className="display text-[30px] text-canada md:text-[34px]">{s.value}</p>
-                <p className="mt-2 text-[13px] leading-snug text-ink/60">{s.label}</p>
+                <p className="display text-[30px] text-canada md:text-[34px]">
+                  {s.value}
+                </p>
+                <p className="mt-2 text-[13px] leading-snug text-ink/60">
+                  {s.label}
+                </p>
               </div>
             ))}
           </div>
